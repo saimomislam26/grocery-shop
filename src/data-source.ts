@@ -8,6 +8,6 @@ export default new DataSource({
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE,
-  entities: ['src/modules/entities/*.entity.ts'],
-  migrations: ['src/common/database/migrations/*.ts'],
+  entities: [__dirname + '/modules/entities/*.entity.js'],
+  migrations: [__dirname + '/common/database/migrations/*.js'],
 });
