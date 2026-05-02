@@ -1,0 +1,868 @@
+{
+  "info": {
+    "name": "Grocery Booking System — Complete",
+    "description": "Complete API collection for the Grocery Booking System.\n\n## Quick Start\n1. Set `base_url` variable (default: `http://localhost:3000/api/v1`)\n2. Run **Register** or **Login** (User or Admin) — tokens are auto-saved\n3. All protected endpoints use `{{access_token}}` automatically via collection-level auth\n\n## Variables\n- `base_url` — API base\n- `access_token` — auto-filled after login/register\n- `refresh_token` — auto-filled after login/register\n- `item_id` — auto-filled after creating a grocery item\n- `category_id` — auto-filled after creating a category\n- `order_id` — auto-filled after placing an order",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url",       "value": "http://localhost:3000/api/v1" },
+    { "key": "access_token",   "value": "" },
+    { "key": "refresh_token",  "value": "" },
+    { "key": "item_id",        "value": "1" },
+    { "key": "category_id",    "value": "1" },
+    { "key": "order_id",       "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{access_token}}", "type": "string" }
+    ]
+  },
+  "item": [
+
+    {
+      "name": "🔐 Auth",
+      "description": "Registration, login, token refresh and profile. Login/Register auto-save tokens to collection variables.",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const token = (res.accessToken || (res.data && res.data.accessToken));",
+                  "const refresh = (res.refreshToken || (res.data && res.data.refreshToken));",
+                  "if (token) { pm.collectionVariables.set('access_token', token); console.log('✅ access_token saved'); }",
+                  "if (refresh) { pm.collectionVariables.set('refresh_token', refresh); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "description": "Register a new regular user. Tokens are auto-saved to collection variables."
+          }
+        },
+        {
+          "name": "Register Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const token = (res.accessToken || (res.data && res.data.accessToken));",
+                  "const refresh = (res.refreshToken || (res.data && res.data.refreshToken));",
+                  "if (token) { pm.collectionVariables.set('access_token', token); console.log('✅ Admin access_token saved'); }",
+                  "if (refresh) { pm.collectionVariables.set('refresh_token', refresh); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@grocery.com\",\n  \"password\": \"admin123\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "description": "Register a new admin user. Tokens are auto-saved."
+          }
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const token = (res.accessToken || (res.data && res.data.accessToken));",
+                  "const refresh = (res.refreshToken || (res.data && res.data.refreshToken));",
+                  "if (token) { pm.collectionVariables.set('access_token', token); console.log('✅ access_token saved'); }",
+                  "if (refresh) { pm.collectionVariables.set('refresh_token', refresh); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login as regular user. Tokens are auto-saved."
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const token = (res.accessToken || (res.data && res.data.accessToken));",
+                  "const refresh = (res.refreshToken || (res.data && res.data.refreshToken));",
+                  "if (token) { pm.collectionVariables.set('access_token', token); console.log('✅ Admin access_token saved'); }",
+                  "if (refresh) { pm.collectionVariables.set('refresh_token', refresh); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@grocery.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login as admin. Tokens are auto-saved."
+          }
+        },
+        {
+          "name": "Refresh Tokens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const token = (res.accessToken || (res.data && res.data.accessToken));",
+                  "const refresh = (res.refreshToken || (res.data && res.data.refreshToken));",
+                  "if (token) { pm.collectionVariables.set('access_token', token); console.log('✅ Tokens refreshed'); }",
+                  "if (refresh) { pm.collectionVariables.set('refresh_token', refresh); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{refresh_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "refresh"]
+            },
+            "description": "Use the **refresh token** (not access token) to get a new token pair.\n\n⚠️ This request intentionally uses `{{refresh_token}}` in the Bearer header."
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "profile"]
+            },
+            "description": "🔒 Protected. Get the currently authenticated user's profile. Uses collection-level Bearer token."
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "👑 Admin — Categories",
+      "description": "🔒 All requests require admin role. Uses collection-level Bearer token.",
+      "item": [
+        {
+          "name": "Create Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const id = res.id || (res.data && res.data.id);",
+                  "if (id) { pm.collectionVariables.set('category_id', id); console.log('✅ category_id saved: ' + id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fruits\",\n  \"description\": \"Fresh fruits and berries\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories"]
+            },
+            "description": "🔒 Admin only. Create a new category. The `id` is auto-saved to `{{category_id}}`."
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories"]
+            },
+            "description": "🔒 Admin only. List all categories sorted by name."
+          }
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories", "{{category_id}}"]
+            },
+            "description": "🔒 Admin only. Get a single category by ID."
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fresh Fruits\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories", "{{category_id}}"]
+            },
+            "description": "🔒 Admin only. Update a category's name or description."
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories", "{{category_id}}"]
+            },
+            "description": "🔒 Admin only. Delete a category. Will fail if grocery items are still linked (FK RESTRICT)."
+          }
+        },
+        {
+          "name": "Edge — Create Duplicate Name (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fruits\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories"]
+            },
+            "description": "Should return 409 — category name already exists."
+          }
+        },
+        {
+          "name": "Edge — Create Empty Name (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories"]
+            },
+            "description": "Should return 400 — name cannot be empty."
+          }
+        },
+        {
+          "name": "Edge — Create Missing Name (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"No name provided\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories"]
+            },
+            "description": "Should return 400 — name is required."
+          }
+        },
+        {
+          "name": "Edge — Create Name Too Long (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffffgggggggggghhhhhhhhhiiiiiiiiiijjjjjjjjjjk\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories"]
+            },
+            "description": "Should return 400 — name exceeds 100 characters."
+          }
+        },
+        {
+          "name": "Edge — Get Non-existent Category (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/99999",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories", "99999"]
+            },
+            "description": "Should return 404 — category not found."
+          }
+        },
+        {
+          "name": "Edge — Get Invalid ID Format (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/abc",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories", "abc"]
+            },
+            "description": "Should return 400 — 'abc' is not a valid integer."
+          }
+        },
+        {
+          "name": "Edge — Update Empty Body (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{base_url}}/admin/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories", "{{category_id}}"]
+            },
+            "description": "Should return 400 — at least one field must be provided."
+          }
+        },
+        {
+          "name": "Edge — Delete Category with Items (fails FK)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/1",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "categories", "1"]
+            },
+            "description": "Should fail — cannot delete a category that still has grocery items linked (FK RESTRICT)."
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "👑 Admin — Grocery Items",
+      "description": "🔒 All requests require admin role. Uses collection-level Bearer token.",
+      "item": [
+        {
+          "name": "Create Grocery Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const id = res.id || (res.data && res.data.id);",
+                  "if (id) { pm.collectionVariables.set('item_id', id); console.log('✅ item_id saved: ' + id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Organic Bananas\",\n  \"categoryId\": {{category_id}},\n  \"price\": 1.99,\n  \"inventory\": 150\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items"]
+            },
+            "description": "🔒 Admin only. Create a new grocery item. The `id` is auto-saved to `{{item_id}}`."
+          }
+        },
+        {
+          "name": "Get All Grocery Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items"]
+            },
+            "description": "🔒 Admin only. View all grocery items including inventory levels."
+          }
+        },
+        {
+          "name": "Get Grocery Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}"]
+            },
+            "description": "🔒 Admin only. View a single grocery item by ID."
+          }
+        },
+        {
+          "name": "Update Grocery Item",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Organic Bananas (Premium)\",\n  \"price\": 2.49,\n  \"categoryId\": {{category_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}"]
+            },
+            "description": "🔒 Admin only. Update name, price, or category. All fields are optional."
+          }
+        },
+        {
+          "name": "Delete Grocery Item (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}"]
+            },
+            "description": "🔒 Admin only. Soft-delete a grocery item. Won't appear to users but stays in DB for order history."
+          }
+        },
+        {
+          "name": "Update Inventory — SET",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 200,\n  \"operation\": \"set\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}/inventory",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}", "inventory"]
+            },
+            "description": "🔒 Admin only. Set inventory to an exact value (e.g. after a stock count)."
+          }
+        },
+        {
+          "name": "Update Inventory — INCREMENT",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 50,\n  \"operation\": \"increment\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}/inventory",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}", "inventory"]
+            },
+            "description": "🔒 Admin only. Add stock (e.g. new shipment arrived)."
+          }
+        },
+        {
+          "name": "Update Inventory — DECREMENT",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 10,\n  \"operation\": \"decrement\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}/inventory",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}", "inventory"]
+            },
+            "description": "🔒 Admin only. Remove stock (e.g. damaged goods). Will fail if result goes below 0."
+          }
+        },
+        {
+          "name": "Edge — Create Missing Required Fields (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Incomplete Item\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items"]
+            },
+            "description": "Should return 400 — categoryId and price are required."
+          }
+        },
+        {
+          "name": "Edge — Create Negative Price (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bad Item\",\n  \"categoryId\": {{category_id}},\n  \"price\": -5.00,\n  \"inventory\": 10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items"]
+            },
+            "description": "Should return 400 — price must be positive."
+          }
+        },
+        {
+          "name": "Edge — Create Negative Inventory (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bad Item\",\n  \"categoryId\": {{category_id}},\n  \"price\": 5.00,\n  \"inventory\": -10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items"]
+            },
+            "description": "Should return 400 — inventory cannot be negative."
+          }
+        },
+        {
+          "name": "Edge — Get Non-existent Item (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/99999",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "99999"]
+            },
+            "description": "Should return 404 — item does not exist."
+          }
+        },
+        {
+          "name": "Edge — Get Invalid ID Format (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/abc",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "abc"]
+            },
+            "description": "Should return 400 — 'abc' is not a valid integer ID."
+          }
+        },
+        {
+          "name": "Edge — Update Empty Body (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}"]
+            },
+            "description": "Should return 400 — at least one field must be provided."
+          }
+        },
+        {
+          "name": "Edge — Inventory Decrement Below Zero (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 999999,\n  \"operation\": \"decrement\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items/{{item_id}}/inventory",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items", "{{item_id}}", "inventory"]
+            },
+            "description": "Should return 400 — cannot decrement below zero."
+          }
+        },
+        {
+          "name": "Edge — Access as Regular User (403)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "PASTE_REGULAR_USER_TOKEN_HERE", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/grocery-items",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "grocery-items"]
+            },
+            "description": "Should return 403 Forbidden — regular users cannot access admin endpoints.\n\nReplace token value with a regular user's access token."
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "🛒 User — Grocery Items",
+      "description": "🔒 Requires authenticated user token. Uses collection-level Bearer token.",
+      "item": [
+        {
+          "name": "Get All Available Grocery Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/grocery-items",
+              "host": ["{{base_url}}"],
+              "path": ["user", "grocery-items"]
+            },
+            "description": "🔒 Authenticated. Browse all available (in-stock, not deleted) grocery items."
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "🛒 User — Orders",
+      "description": "🔒 All requests require an authenticated user token. Uses collection-level Bearer token.",
+      "item": [
+        {
+          "name": "Place Order — Single Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const id = res.id || (res.data && res.data.id);",
+                  "if (id) { pm.collectionVariables.set('order_id', id); console.log('✅ order_id saved: ' + id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": {{item_id}}, \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user/orders",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders"]
+            },
+            "description": "🔒 Authenticated. Place an order for a single grocery item."
+          }
+        },
+        {
+          "name": "Place Order — Multiple Items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const id = res.id || (res.data && res.data.id);",
+                  "if (id) { pm.collectionVariables.set('order_id', id); console.log('✅ order_id saved: ' + id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": 1, \"quantity\": 3 },\n    { \"groceryItemId\": 2, \"quantity\": 1 },\n    { \"groceryItemId\": 3, \"quantity\": 5 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user/orders",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders"]
+            },
+            "description": "🔒 Authenticated. Place an order for multiple grocery items at once."
+          }
+        },
+        {
+          "name": "Get My Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/orders",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders"]
+            },
+            "description": "🔒 Authenticated. Get all orders placed by the currently logged-in user."
+          }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/orders/{{order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders", "{{order_id}}"]
+            },
+            "description": "🔒 Authenticated. Get a specific order by ID. Only the owner can view their order."
+          }
+        },
+        {
+          "name": "Edge — Insufficient Inventory (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": 1, \"quantity\": 99999 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user/orders",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders"]
+            },
+            "description": "Should return 409 — not enough inventory."
+          }
+        },
+        {
+          "name": "Edge — Non-existent Grocery Item (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": 99999, \"quantity\": 1 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user/orders",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders"]
+            },
+            "description": "Should return 400/404 — grocery item does not exist."
+          }
+        },
+        {
+          "name": "Edge — Empty Items Array (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user/orders",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders"]
+            },
+            "description": "Should return 400 — items array cannot be empty."
+          }
+        },
+        {
+          "name": "Edge — Get Order Not Found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/orders/99999",
+              "host": ["{{base_url}}"],
+              "path": ["user", "orders", "99999"]
+            },
+            "description": "Should return 404 — order not found."
+          }
+        }
+      ]
+    }
+
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Grocery Booking System - User",
+    "_postman_id": "user-grocery-collection",
+    "description": "User endpoints: browse available grocery items and place orders with inventory race-condition handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Browse Grocery Items",
+      "item": [
+        {
+          "name": "Get All Available Grocery Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/user/grocery-items", "host": ["{{baseUrl}}"], "path": ["user", "grocery-items"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Place Order - Single Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": 1, \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/user/orders", "host": ["{{baseUrl}}"], "path": ["user", "orders"] }
+          }
+        },
+        {
+          "name": "Place Order - Multiple Items",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": 1, \"quantity\": 3 },\n    { \"groceryItemId\": 2, \"quantity\": 1 },\n    { \"groceryItemId\": 3, \"quantity\": 5 }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/user/orders", "host": ["{{baseUrl}}"], "path": ["user", "orders"] }
+          }
+        },
+        {
+          "name": "Place Order - Insufficient Inventory (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": 1, \"quantity\": 99999 }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/user/orders", "host": ["{{baseUrl}}"], "path": ["user", "orders"] }
+          }
+        },
+        {
+          "name": "Place Order - Non-existent Item (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"groceryItemId\": 99999, \"quantity\": 1 }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/user/orders", "host": ["{{baseUrl}}"], "path": ["user", "orders"] }
+          }
+        },
+        {
+          "name": "Place Order - Empty Items (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": []\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/user/orders", "host": ["{{baseUrl}}"], "path": ["user", "orders"] }
+          }
+        },
+        {
+          "name": "Get My Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/user/orders", "host": ["{{baseUrl}}"], "path": ["user", "orders"] }
+          }
+        },
+        {
+          "name": "Get Order By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/user/orders/1", "host": ["{{baseUrl}}"], "path": ["user", "orders", "1"] }
+          }
+        },
+        {
+          "name": "Get Order By ID - Not Found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/user/orders/99999", "host": ["{{baseUrl}}"], "path": ["user", "orders", "99999"] }
+          }
+        }
+      ]
+    }
+  ]
+}
