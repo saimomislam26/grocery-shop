@@ -24,7 +24,7 @@ Make sure the following are installed on your machine:
 ### Step 1 — Clone the Repository
 
 ```bash
-git clone <your-repo-url>
+git clone git@github.com:saimomislam26/grocery-shop.git
 cd grocery-booking-system
 ```
 
@@ -56,8 +56,6 @@ REDIS_PASSWORD=
 REDIS_DB=0
 ```
 
-> ⚠️ **Note on ports:** `DB_PORT` and `REDIS_PORT` are the ports exposed on your **host machine**.  
-> Inside Docker, the app always connects to PostgreSQL on `5432` and Redis on `6379` — this is handled automatically by `docker-compose.yml`.  
 > If port `5433` or `6380` is already taken on your host, just pick any free port.
 
 ---
@@ -87,20 +85,6 @@ You should see all three with status `Up` and `(healthy)`.
 ---
 
 ### Step 4 — Run Database Migrations
-
-```bash
-docker compose exec app node dist/common/database/migrations-runner.js
-```
-
-> If the above does not apply (migrations are run via TypeORM CLI), use:
-
-```bash
-docker compose exec app node -e "
-const { DataSource } = require('typeorm');
-" 
-```
-
-Or the simpler approach using the npm script inside the container:
 
 ```bash
 docker compose exec app sh -c "npx typeorm-ts-node-commonjs migration:run -d dist/data-source.js"
@@ -154,18 +138,6 @@ curl http://localhost:3000
 ```
 
 Or open your browser at: **http://localhost:3000**
-
----
-
-## 📦 Default Seeded Credentials
-
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | `admin@grocery.com` | `hashed_admin_password` |
-| User | `john@example.com` | `hashed_password_1` |
-| User | `jane@example.com` | `hashed_password_2` |
-
-> ⚠️ These are seed passwords. Use the **Auth endpoints** to register real users with properly hashed passwords.
 
 ---
 
@@ -260,11 +232,8 @@ Postman collections are available in the `docs/` folder:
 | File | Description |
 |------|-------------|
 | `Grocery_Booking_System_Complete.postman_collection.json` | All endpoints |
-| `Grocery_Booking_System_Admin.postman_collection.json` | Admin endpoints only |
-| `Grocery_Booking_System_User.postman_collection.json` | User endpoints only |
-| `Grocery_Booking_System_Categories.postman_collection.json` | Category endpoints |
 
-Import any of these into **Postman** or **Bruno** to get started immediately.
+Import the file inside docs folder into **Postman** to get started immediately.
 
 ---
 
